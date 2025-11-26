@@ -1,0 +1,36 @@
+
+services:
+  backend:
+    image: piyushp007/chat-backend:latest
+    ports:
+      - "8080:8080"
+
+
+  backend2:
+    image: piyushp007/chat-backend2:lts
+    ports:
+      - "8084:8080"
+    environment:
+      PORT: 8080
+
+
+  auth-backend:
+    image: piyushp007/chat-auth-backend:lts
+    ports:
+      - "8081:8081" 
+
+
+  frontend:
+    image: piyushp007/chat-client:lts
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend # Wait for backend service to be ready before starting frontend
+
+
+  frontend2:
+    image: piyushp007/chat-client2:lts
+    ports:
+      - "3001:3000"
+    depends_on:
+      - backend # Wait for backend service to be ready before starting frontend
